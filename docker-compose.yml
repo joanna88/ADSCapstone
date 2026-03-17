@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  spacex-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: adsCapstone
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./data:/app/data
+      - ./notebooks:/app/notebooks
+      - ./reports:/app/reports
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    command: bash
+
+    restart: unless-stopped
