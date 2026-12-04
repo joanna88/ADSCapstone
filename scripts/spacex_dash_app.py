@@ -1,3 +1,5 @@
+import os
+
 import dash
 import pandas as pd
 import plotly.express as px
@@ -6,7 +8,8 @@ from dash import html
 from dash import dcc
 from dash.dependencies import Input, Output
 
-spacex_df = pd.read_csv("../data/spacex_launch_dash.csv")
+DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "spacex_launch_dash.csv")
+spacex_df = pd.read_csv(DATA_PATH)
 max_payload = spacex_df['Payload Mass (kg)'].max()
 min_payload = spacex_df['Payload Mass (kg)'].min()
 
@@ -49,12 +52,12 @@ def get_pie_chart(entered_site):
 
     if entered_site == 'ALL':
         all_data = spacex_df.groupby('Launch Site')['class'].sum().reset_index()
-        fig = px.pie(all_data, values='Class', 
+        fig = px.pie(all_data, values='class', 
         names='Launch Site', 
         title='Success rate for all launch sites')
         return fig
     else:
-        filtered_df = spacex_df[spacex_df['LaunchSite'] == entered_site]
+        filtered_df = spacex_df[spacex_df['Launch Site'] == entered_site]
         site_counts = filtered_df['class'].value_counts().sort_index()
         site_counts.index = site_counts.index.map({0: 'Failure', 1: 'Success'}) 
         site_data = site_counts.reset_index()

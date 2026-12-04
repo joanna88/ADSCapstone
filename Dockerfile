@@ -10,4 +10,4 @@ COPY . .
 
 EXPOSE 8050
 
-CMD ["bash"]
+CMD ["python", "scripts/spacex_dash_app.py"]

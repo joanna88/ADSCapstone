@@ -19,7 +19,7 @@ The project was executed across a modular pipeline to ensure reproducibility and
 1. **Data Acquisition:** Utilized **SpaceX API** and **Web Scraping** (BeautifulSoup) to gather historical launch records.
 2. **Data Wrangling:** Handled missing values (imputing Payload Mass) and converted landing outcomes into binary labels (1 = Success, 0 = Failure).
 3. **Exploratory Data Analysis (EDA):**
-* **SQL:** Queried a DB2 database to find patterns in launch sites and payload ranges.
+* **SQL:** Queried a SQLite database to find patterns in launch sites and payload ranges.
 * **Visualization:** Used Seaborn and Matplotlib to identify that "Success Rate" improves significantly with increased "Flight Number" (learning curve).
 
 
@@ -47,7 +47,8 @@ This project is fully containerized for easy deployment.
 **1. Clone the Repository:**
 
 ```bash
-git clone https://github.com/joanna88/spacex-predictive-analysis.git
+git clone https://github.com/joanna88/ADSCapstone.git
+cd ADSCapstone
 
 ```
 
@@ -57,6 +58,26 @@ git clone https://github.com/joanna88/spacex-predictive-analysis.git
 docker build -t spacex-app .
 docker run -p 8050:8050 spacex-app
 
+# or: docker compose up --build
+
 ```
 
 *Access the interactive dashboard at `http://localhost:8050`.*
+
+**Or run locally without Docker:**
+
+```bash
+pip install -r requirements.txt
+python scripts/spacex_dash_app.py
+```
+
+**Explore the notebooks (JupyterLab in Docker):**
+
+```bash
+docker compose run --rm -p 8888:8888 spacex-app \
+  jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
+```
+
+*Open the `http://127.0.0.1:8888/lab?token=...` link printed in the terminal.*
+
+> Note: `01_data_collection.ipynb` pulls live data from the public SpaceX API (`api.spacexdata.com`), which is not always available. Its output is saved in `data/dataset_part_1.csv`, so the later notebooks run without it.
