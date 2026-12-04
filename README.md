@@ -33,10 +33,12 @@ The project was executed across a modular pipeline to ensure reproducibility and
 
 | Metric | Result |
 | --- | --- |
-| **Best Performing Model** | Decision Tree / SVM (Tie) |
-| **Best Accuracy Score** | **83.33%** (on test data) |
+| **Best Performing Model** | Support Vector Machine (SVM) |
+| **Best Accuracy Score** | **94.44%** on the test set (17 of 18 launches) |
 | **Key Success Factor** | Payload Mass and Orbit Type (ES-L1/SSO had 100% success) |
 | **Launch Site Impact** | KSC LC-39A shows the highest volume and consistency. |
+
+*The test set is small (18 launches), so each prediction moves accuracy by about 5.5 points; treat the model comparison as indicative.*
 
 ---
 
